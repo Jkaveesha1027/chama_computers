@@ -8,7 +8,7 @@ import java.io.File;
 public class SendMail {
     public static void sendEmail(String recipientEmail, String attachmentPath , int num) {
         String senderEmail = "jayanikaveesha17@gmail.com";
-        String senderPassword = "ptrhbobvzetisgdb";
+        String senderPassword = "jxch lwsn fksz ttyk";
         String subject = "";
         String body = "";
 
