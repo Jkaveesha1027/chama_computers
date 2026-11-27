@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.*?>
+<?import java.net.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane fx:id="rootNode" prefHeight="890.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.chama.controller.CustomerFormController">
+   <children>
+      <Pane layoutX="42.0" layoutY="54.0" prefHeight="268.0" prefWidth="1034.0" style="-fx-background-color: #e8e8e8; -fx-background-radius: 20;" stylesheets="@../css/sidePane.css">
+         <children>
+            <JFXButton buttonType="RAISED" layoutX="656.0" layoutY="207.0" onAction="#btnUpdateOnAction" prefWidth="100.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Update" textFill="WHITE">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="16.0" />
+               </font>
+            </JFXButton>
+            <JFXButton buttonType="RAISED" layoutX="883.0" layoutY="207.0" onAction="#btnClearOnAction" prefWidth="100.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Clear" textFill="WHITE">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="16.0" />
+               </font>
+            </JFXButton>
+            <JFXButton buttonType="RAISED" layoutX="538.0" layoutY="207.0" onAction="#btnSaveOnAction" prefWidth="100.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Add" textFill="WHITE">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="16.0" />
+               </font>
+            </JFXButton>
+            <Label layoutX="20.0" layoutY="32.0" prefHeight="37.0" prefWidth="127.0" text="Customer Id :">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
+               </font>
+            </Label>
+            <Label layoutX="75.0" layoutY="90.0" prefHeight="21.0" prefWidth="71.0" text="Name :">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtName" layoutX="153.0" layoutY="87.0" onAction="#nameOnAction" prefHeight="32.0" prefWidth="298.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="14.0" />
+               </font>
+            </TextField>
+            <Label layoutX="56.0" layoutY="141.0" prefHeight="21.0" prefWidth="90.0" text="Address :">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtAddress" layoutX="153.0" layoutY="138.0" onAction="#addressOnAction" onKeyReleased="#txtAddressOnKeyRelesed" prefHeight="32.0" prefWidth="298.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="14.0" />
+               </font>
+            </TextField>
+            <Label layoutX="624.0" layoutY="42.0" prefHeight="21.0" prefWidth="48.0" text="NIC :">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtNIC" layoutX="685.0" layoutY="35.0" onAction="#nicOnAction" onKeyReleased="#txtNicOnKeyRelesed" prefHeight="32.0" prefWidth="298.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="14.0" />
+               </font>
+            </TextField>
+            <Label layoutX="538.0" layoutY="90.0" prefHeight="21.0" prefWidth="140.0" text="Telephone No :">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtTel" layoutX="685.0" layoutY="85.0" onAction="#telOnAction" onKeyReleased="#txtTelOnKeyRelesed" prefHeight="32.0" prefWidth="298.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="14.0" />
+               </font>
+            </TextField>
+            <Label layoutX="613.0" layoutY="141.0" prefHeight="21.0" prefWidth="71.0" text="Email :">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtEmail" layoutX="685.0" layoutY="134.0" onKeyReleased="#txtEmailOnKeyRelesed" prefHeight="32.0" prefWidth="298.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="14.0" />
+               </font>
+            </TextField>
+            <JFXButton buttonType="RAISED" layoutX="770.0" layoutY="207.0" onAction="#btnDeleteOnAction" prefWidth="100.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Delete" textFill="WHITE">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="16.0" />
+               </font>
+            </JFXButton>
+            <TextField fx:id="txtId" layoutX="153.0" layoutY="37.0" onAction="#txtIdOnAction" onKeyReleased="#txtCustIdOnKeyRelesed" prefHeight="32.0" prefWidth="298.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="14.0" />
+               </font>
+            </TextField>
+         </children>
+      </Pane>
+      <Label fx:id="lblCostId" layoutX="233.0" layoutY="36.0" />
+      <TableView fx:id="tblCustomer" layoutX="14.0" layoutY="383.0" prefHeight="308.0" prefWidth="824.0">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="94.5999984741211" text="Customer Id" />
+            <TableColumn fx:id="colAddress" prefWidth="139.59999084472656" text="Address" />
+            <TableColumn fx:id="colNIC" prefWidth="131.0" text="NIC" />
+            <TableColumn fx:id="colTel" prefWidth="115.79998779296875" text="Tel Number" />
+            <TableColumn fx:id="colEmail" minWidth="0.0" prefWidth="161.20001220703125" text="Email" />
+            <TableColumn fx:id="colName" prefWidth="178.4000244140625" text="Name" />
+         </columns>
+         <stylesheets>
+            <URL value="@../css/sidePane.css" />
+            <URL value="@../css/style.css" />
+         </stylesheets>
+      </TableView>
+      <Label layoutX="362.0" layoutY="14.0" prefHeight="37.0" prefWidth="329.0" text="Customer Management" textFill="#008cff">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      <Pane layoutX="42.0" layoutY="327.0" prefHeight="47.0" prefWidth="272.0" style="-fx-background-color: #e8e8e8; -fx-background-radius: 50;" stylesheets="@../css/sidePane.css">
+         <children>
+            <TextField fx:id="txtSearchCustomers" layoutX="14.0" layoutY="2.0" onAction="#txtSearchCustomersOnAction" prefHeight="43.0" prefWidth="165.0" promptText="Search Contact" style="-fx-background-color: transparent;" />
+            <JFXButton layoutX="185.0" layoutY="8.0" onAction="#btnSearchCustomersOnAction" prefHeight="31.0" prefWidth="77.0" style="-fx-background-radius: 20;" styleClass="sale" stylesheets="@../css/style.css" text="Search" textFill="WHITE" />
+         </children>
+      </Pane>
+   </children>
+</AnchorPane>
