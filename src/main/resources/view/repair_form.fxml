@@ -12,11 +12,11 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="890.0" prefWidth="1080.0" style="-fx-background-radius: 15;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.chama.controller.RepairFormController">
+<AnchorPane prefHeight="890.0" prefWidth="1080.0" style="-fx-background-radius: 15;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.chama.controller.RepairFormController">
    <children>
-      <AnchorPane layoutX="31.0" layoutY="96.0" prefHeight="313.0" prefWidth="1025.0" style="-fx-background-color: E7E7E7FF; -fx-background-radius: 20;" stylesheets="@../css/sidePane.css">
+      <AnchorPane layoutX="28.0" layoutY="51.0" prefHeight="290.0" prefWidth="1026.0" style="-fx-background-color: E7E7E7FF; -fx-background-radius: 20;" stylesheets="@../css/sidePane.css">
          <children>
-            <Pane layoutX="19.0" layoutY="19.0" prefHeight="220.0" prefWidth="465.0">
+            <Pane layoutX="19.0" layoutY="19.0" prefHeight="220.0" prefWidth="486.0">
                <children>
                   <HBox layoutY="20.0" prefHeight="30.0" prefWidth="390.0">
                      <children>
@@ -60,13 +60,13 @@
                               <Insets right="10.0" />
                            </HBox.margin>
                         </Label>
-                        <TextField fx:id="txtCustomerTel" onAction="#txtCustomerTelOnAction" onKeyReleased="#txtCustomerTellOnKeyRelesed" prefHeight="30.0" prefWidth="170.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css" />
+                        <TextField fx:id="txtCustomerTel1" layoutX="220.0" layoutY="10.0" onAction="#txtCustomerTelOnAction" onKeyReleased="#txtCustomerTellOnKeyRelesed" prefHeight="30.0" prefWidth="170.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css" />
                      </children>
                      <padding>
                         <Insets left="20.0" right="20.0" />
                      </padding>
                   </HBox>
-                  <HBox layoutY="100.0" prefHeight="30.0" prefWidth="396.0">
+                  <HBox layoutY="100.0" prefHeight="30.0" prefWidth="208.0">
                      <children>
                         <Label prefHeight="22.0" prefWidth="172.0" text="Customer Name">
                            <font>
@@ -121,6 +121,8 @@
                      </font>
                   </Label>
                   <TextField fx:id="txtItemName" layoutX="209.0" layoutY="179.0" onAction="#txtItemNameOnAction" prefHeight="30.0" prefWidth="170.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css" />
+                  <TextField fx:id="txtCustomerTel" layoutX="209.0" layoutY="100.0" onAction="#txtCustomerTelOnAction" onKeyReleased="#txtCustomerTellOnKeyRelesed" prefHeight="30.0" prefWidth="170.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css" />
+                  <TextField fx:id="txtCustomerTel2" layoutX="209.0" layoutY="136.0" onAction="#txtCustomerTelOnAction" onKeyReleased="#txtCustomerTellOnKeyRelesed" prefHeight="30.0" prefWidth="170.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css" />
                </children>
             </Pane>
             <Pane layoutX="498.0" layoutY="20.0" prefHeight="174.0" prefWidth="525.0">
@@ -218,34 +220,34 @@
                   </TextField>
                </children>
             </Pane>
-            <JFXButton buttonType="RAISED" layoutX="532.0" layoutY="252.0" onAction="#btnUpdateOnAction" prefHeight="30.0" prefWidth="88.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Update" textFill="WHITE">
+            <JFXButton buttonType="RAISED" layoutX="531.0" layoutY="239.0" onAction="#btnUpdateOnAction" prefHeight="30.0" prefWidth="88.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Update" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
             </JFXButton>
-            <JFXButton buttonType="RAISED" layoutX="658.0" layoutY="252.0" onAction="#btnDeleteOnAction" prefHeight="30.0" prefWidth="88.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Delete" textFill="WHITE">
+            <JFXButton buttonType="RAISED" layoutX="656.0" layoutY="239.0" onAction="#btnDeleteOnAction" prefHeight="30.0" prefWidth="88.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Delete" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
             </JFXButton>
-            <JFXButton buttonType="RAISED" layoutX="414.0" layoutY="252.0" onAction="#btnSaveOnAction" prefWidth="80.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Save" textFill="WHITE">
+            <JFXButton buttonType="RAISED" layoutX="418.0" layoutY="239.0" onAction="#btnSaveOnAction" prefHeight="27.0" prefWidth="80.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Save" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
             </JFXButton>
-            <JFXButton buttonType="RAISED" layoutX="778.0" layoutY="252.0" onAction="#btnClearOnAction" prefHeight="30.0" prefWidth="88.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Clear" textFill="WHITE">
+            <JFXButton buttonType="RAISED" layoutX="777.0" layoutY="239.0" onAction="#btnClearOnAction" prefHeight="30.0" prefWidth="88.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Clear" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
             </JFXButton>
-            <JFXButton buttonType="RAISED" layoutX="897.0" layoutY="252.0" onAction="#btnBillOnAction" prefHeight="30.0" prefWidth="88.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Bill" textFill="WHITE">
+            <JFXButton buttonType="RAISED" layoutX="895.0" layoutY="239.0" onAction="#btnBillOnAction" prefHeight="30.0" prefWidth="88.0" ripplerFill="BLACK" styleClass="sale" stylesheets="@../css/style.css" text="Bill" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
             </JFXButton>
          </children>
       </AnchorPane>
-      <TableView fx:id="tblReturnedRepair" layoutX="28.0" layoutY="491.0" prefHeight="367.0" prefWidth="1025.0" stylesheets="@../css/sidePane.css">
+      <TableView fx:id="tblReturnedRepair" layoutX="27.0" layoutY="404.0" prefHeight="279.0" prefWidth="1026.0" stylesheets="@../css/sidePane.css">
          <columns>
             <TableColumn fx:id="colRepairId" prefWidth="75.0" text="Repair Id" />
             <TableColumn fx:id="colItemName" prefWidth="132.0" text="Item Name" />
@@ -256,12 +258,12 @@
             <TableColumn fx:id="colReturnDate" prefWidth="154.0" text="True return Date" />
          </columns>
       </TableView>
-      <Label layoutX="400.0" layoutY="30.0" prefHeight="30.0" prefWidth="299.0" text="Repair Managemant" textFill="#0088ff">
+      <Label layoutX="391.0" layoutY="8.0" prefHeight="30.0" prefWidth="299.0" text="Repair Managemant" textFill="#0088ff">
          <font>
             <Font name="System Bold" size="24.0" />
          </font>
       </Label>
-      <Pane layoutX="31.0" layoutY="428.0" prefHeight="47.0" prefWidth="272.0" style="-fx-background-color: #e8e8e8; -fx-background-radius: 50;">
+      <Pane layoutX="28.0" layoutY="349.0" prefHeight="47.0" prefWidth="272.0" style="-fx-background-color: #e8e8e8; -fx-background-radius: 50;">
          <children>
             <TextField fx:id="txtSearchRepair" layoutX="14.0" layoutY="2.0" onAction="#txtSearchRepairOnAction" prefHeight="43.0" prefWidth="165.0" promptText="Search Repair Id" style="-fx-background-color: transparent;" />
             <JFXButton layoutX="185.0" layoutY="8.0" onAction="#btnSearchRepairOnAction" prefHeight="31.0" prefWidth="77.0" style="-fx-background-radius: 20;" styleClass="sale" stylesheets="@../css/style.css" text="Search" textFill="WHITE" />
