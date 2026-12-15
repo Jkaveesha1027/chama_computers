@@ -79,6 +79,14 @@ public class DashboardFormController {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+
+        // Dashboard eka open weddima ada data pennanawa
+        txtOrderDate.setText(java.time.LocalDate.now().toString());
+        try {
+            btnSearchOrderDateOnAction();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private void loadMostSellItemTable() {
@@ -163,6 +171,8 @@ public class DashboardFormController {
 
             pieChart.getData().addAll(pieChartData);
         }
+
+        pieChart.setLabelsVisible(false);  // pie eka loku wenna
     }
 
     // Bar Chart -----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -199,6 +209,8 @@ public class DashboardFormController {
             chart.getData().add(new XYChart.Data<>(date, count));
         }
         barChart.getData().addAll(chart);
+
+        barChart.setCategoryGap(100);  // bar eke mahatha
     }
 
     private void getOrderDate() {
@@ -219,9 +231,16 @@ public class DashboardFormController {
 
     @FXML
     void btnSearchOrderDateOnAction() throws SQLException {
-        Date date = java.sql.Date.valueOf(txtOrderDate.getText());
+        Date date = java.sql.Date.valueOf(txtOrderDate.getText().trim());
 
         DailyOrders dailyOrders = orderDaily(date);
+
+        // e dawase orders nathnam 0 pennanawa
+        if (dailyOrders == null) {
+            lblOrderCountlab.setText("0");
+            lblItemQty.setText("0");
+            return;
+        }
 
         lblOrderCountlab.setText(String.valueOf(dailyOrders.getCountOr()));
         lblItemQty.setText(String.valueOf(dailyOrders.getCountQty()));

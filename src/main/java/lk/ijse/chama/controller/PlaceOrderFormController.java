@@ -232,41 +232,44 @@ public class PlaceOrderFormController {
 
     @FXML
     void btnPlaceOrderOnAction() throws SQLException {
-        String orderId = lblOrderCode.getText();
-        String cusId = lblCustomerId.getText();
-        String transId = String.valueOf(lblTrId.getText());
-        Date date = Date.valueOf(LocalDate.now());
-        String payment = String.valueOf(cmbPaymentMethod.getValue());
+        // Enter obala nathath wada karanna, button eken-ma customer saha transport hoyanawa
+        Customer customer = CustomerRepo.searchByTel(txtCustomerTel.getText().trim());
+        Transport transport = TransportRepo.searchByLoca(txtLocation.getText().trim());
 
-        var order = new Order(orderId, cusId, transId, date, payment);
-
-        List<OrderDetail> odList = new ArrayList<>();
-        BrandNewItem item;
-
-        for (int i = 0; i < tblOrder.getItems().size(); i++) {
-            CartTm tm = obList.get(i);
-            item = BrandNewItemRepo.searchByName(tm.getItemName());
-
-            OrderDetail od = new OrderDetail(
-                    orderId,
-                    item.getItemId(),
-                    tm.getQty(),
-                    tm.getUnitPrice()
-            );
-
-            odList.add(od);
+        if (customer == null || transport == null) {
+            new Alert(Alert.AlertType.ERROR, "Customer number eka ho location eka waradi").show();
+            return;
+        }
+        if (obList.isEmpty()) {
+            new Alert(Alert.AlertType.ERROR, "Cart eka his").show();
+            return;
+        }
+        if (cmbPaymentMethod.getValue() == null || cmbPaymentMethod.getValue().toString().isEmpty()) {
+            new Alert(Alert.AlertType.ERROR, "Payment method eka select karanna").show();
+            return;
         }
 
-        PlaceOrder po = new PlaceOrder(order, odList);
-        try {
-            boolean isPlaced = PlaceOrderRepo.placeOrder(po);
-            if (isPlaced) {
-                getLastOrderId();
-                new Alert(Alert.AlertType.CONFIRMATION, "Order Placed!").show();
-                clear();
-            }
-        } catch (SQLException e) {
-            new Alert(Alert.AlertType.ERROR, e.getMessage()).show();
+        String orderId = lblOrderCode.getText();
+        Date date = Date.valueOf(LocalDate.now());
+        String payment = cmbPaymentMethod.getValue().toString();
+
+        var order = new Order(orderId, customer.getCustId(), transport.getTrId(), date, payment);
+
+        List<OrderDetail> odList = new ArrayList<>();
+
+        for (CartTm tm : obList) {
+            BrandNewItem item = BrandNewItemRepo.searchByName(tm.getItemName());
+            odList.add(new OrderDetail(orderId, item.getItemId(), tm.getQty(), tm.getUnitPrice()));
+        }
+
+        email = customer.getCEmail();
+
+        if (PlaceOrderRepo.placeOrder(new PlaceOrder(order, odList))) {
+            getLastOrderId();
+            new Alert(Alert.AlertType.CONFIRMATION, "Order Placed!").show();
+            clear();
+        } else {
+            new Alert(Alert.AlertType.ERROR, "Order eka save une na. Run window eka balanna").show();
         }
     }
 
