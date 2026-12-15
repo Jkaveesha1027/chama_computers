@@ -136,6 +136,8 @@
                   <Font name="System Bold" size="14.0" />
                </font>
             </JFXButton>
+            <TextField fx:id="txtCustomerTel1" layoutX="179.0" layoutY="128.0" onAction="#txtCustomerIdOnAction" prefHeight="30.0" prefWidth="171.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css" />
+            <TextField fx:id="txtCustomerTel11" layoutX="259.0" layoutY="218.0" onAction="#txtCustomerIdOnAction" prefHeight="30.0" prefWidth="171.0" styleClass="blue-box-text-field" stylesheets="@../css/sidePane.css" />
          </children></AnchorPane>
       <AnchorPane layoutX="685.0" layoutY="21.0" prefHeight="663.0" prefWidth="374.0" style="-fx-background-color: #e8e8e8 #e8e8e8; -fx-background-radius: 15;" styleClass="shadow" stylesheets="@../css/sidePane.css">
          <children>
@@ -154,7 +156,7 @@
                </font>
             </Label>
             <JFXComboBox fx:id="cmbPaymentMethod" layoutX="209.0" layoutY="592.0" prefHeight="24.0" prefWidth="140.0" styleClass="blue-text-Field" stylesheets="@../css/sidePane.css" />
-            <Label layoutX="151.0" layoutY="627.0" text="Total ">
+            <Label layoutX="121.0" layoutY="693.0" text="Total ">
                <font>
                   <Font name="Ubuntu" size="18.0" />
                </font>
@@ -164,8 +166,8 @@
                   <Font name="Ubuntu" size="18.0" />
                </font>
             </Label>
-            <JFXButton buttonType="RAISED" layoutX="224.0" layoutY="654.0" onAction="#btnPlaceOrderOnAction" prefHeight="31.0" prefWidth="126.0" styleClass="sale" stylesheets="@../css/style.css" text="Place Order" />
-            <JFXButton fx:id="btnOrderReceipt" buttonType="RAISED" layoutX="17.0" layoutY="654.0" onAction="#btnOrderReceiptOnAction" prefHeight="31.0" prefWidth="126.0" styleClass="sale" stylesheets="@../css/style.css" text="Recipt" />
+            <JFXButton buttonType="RAISED" layoutX="224.0" layoutY="638.0" onAction="#btnPlaceOrderOnAction" prefHeight="31.0" prefWidth="126.0" styleClass="sale" stylesheets="@../css/style.css" text="Place Order" />
+            <JFXButton fx:id="btnOrderReceipt" buttonType="RAISED" layoutX="17.0" layoutY="638.0" onAction="#btnOrderReceiptOnAction" prefHeight="31.0" prefWidth="126.0" styleClass="sale" stylesheets="@../css/style.css" text="Recipt" />
             <Label fx:id="lblChange" layoutX="205.0" layoutY="680.0">
                <font>
                   <Font name="System Bold" size="18.0" />
